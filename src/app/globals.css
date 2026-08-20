@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sora: "Sora", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+body {
+  @apply bg-paper text-navy-900 font-body antialiased;
+}
+
+@layer components {
+  /* The signature visual motif: listings read like a campus noticeboard
+     trade ticket — a stub torn from a pad, pinned in the corner, with a
+     perforated seam between the item and its price. This is meant to feel
+     like the physical "for sale" index cards pinned to a hostel corridor
+     board, not a generic e-commerce tile. */
+  .trade-ticket {
+    @apply relative bg-white rounded-card shadow-card border border-mist overflow-hidden transition-transform;
+  }
+  .trade-ticket:hover {
+    transform: translateY(-2px);
+  }
+  .trade-ticket::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--tw-shadow-color, #C0871F);
+    box-shadow: 0 0 0 3px rgba(223, 162, 46, 0.18);
+    z-index: 10;
+  }
+  .ticket-seam {
+    position: relative;
+    border-top: 1.5px dashed theme(colors.mist);
+  }
+  .ticket-seam::before,
+  .ticket-seam::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: theme(colors.paper);
+    border: 1.5px solid theme(colors.mist);
+  }
+  .ticket-seam::before { left: -6px; }
+  .ticket-seam::after { right: -6px; }
+
+  .status-badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+  .status-available { @apply bg-emerald-50 text-emerald-700 border border-emerald-200; }
+  .status-reserved { @apply bg-gold-400/15 text-gold-600 border border-gold-400/40; }
+  .status-sold { @apply bg-navy-900/5 text-navy-700 border border-navy-900/10; }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-navy-900 px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-navy-800 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-5 py-2.5 text-sm font-semibold text-navy-950 transition-colors hover:bg-gold-400 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-mist bg-white px-5 py-2.5 text-sm font-medium text-navy-800 transition-colors hover:bg-mist/60 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-mist bg-white px-3.5 py-2.5 text-sm text-navy-900 placeholder:text-navy-700/40 outline-none transition-shadow focus:ring-2 focus:ring-gold-400/60 focus:border-gold-400;
+  }
+  .skeleton {
+    @apply animate-pulse rounded-card bg-mist/70;
+  }
+}

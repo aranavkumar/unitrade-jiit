@@ -1,0 +1,12 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+
+# Local environment secrets
+.env.local
+.env*.local
+
+# Local OS and TypeScript artifacts
+.DS_Store
+*.tsbuildinfo
